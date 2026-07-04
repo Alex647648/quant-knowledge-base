@@ -1,0 +1,8 @@
+# Obsidian 个人工作区配置（主题/插件/工作区状态不入库）
+.obsidian/
+
+# 系统与缓存
+.DS_Store
+__pycache__/
+*.pyc
+.trash/
