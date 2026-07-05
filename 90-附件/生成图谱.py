@@ -20,10 +20,16 @@ domains = collections.defaultdict(list)
 for n, (d, deps) in notes.items(): domains[d].append(n)
 for dom in sorted(domains):
     lines += [f"## {dom}", "```mermaid", "graph LR"]
+    # 安全ID: 连字符/特殊字符的概念名会破坏 GitHub 的 mermaid 解析, 统一用 nX["标签"] 形式
+    ids = {}
+    def nid(name):
+        if name not in ids:
+            ids[name] = f"n{len(ids)}"
+        return f'{ids[name]}["{name}"]'
     for n in sorted(domains[dom]):
         for dep in notes[n][1]:
             if dep in all_names:
-                lines.append(f'  {dep} --> {n}')
+                lines.append(f'  {nid(dep)} --> {nid(n)}')
     lines += ["```", ""]
 open('06-学习路线与图谱/概念图谱.md', 'w', encoding='utf-8').write('\n'.join(lines))
 print(f"概念卡 {len(notes)} | 边 {sum(1 for n in notes for d in notes[n][1] if d in all_names)}")
